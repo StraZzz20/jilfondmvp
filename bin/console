@@ -1,0 +1,22 @@
+#!/usr/bin/env php
+<?php
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Framework\Container\Container;
+use Framework\Console\Application;
+
+$container = new Container();
+$app = new Application($container);
+
+$commandsFile = __DIR__ . '/../app/Console/commands.php';
+if (is_file($commandsFile)) {
+	$commands = require $commandsFile;
+	foreach ($commands as $commandClass) {
+		$app->add($container->make($commandClass));
+	}
+}
+
+exit($app->run($argv));
+
+

@@ -1,0 +1,24 @@
+{
+	"name": "app/micro-framework",
+	"description": "Minimal PHP micro-framework prototype",
+	"type": "project",
+	"license": "MIT",
+	"require": {
+		"php": "^8.1"
+	},
+	"autoload": {
+		"psr-4": {
+			"Framework\\": "src/",
+			"App\\": "app/"
+		}
+	},
+	"bin": [
+		"bin/console"
+	],
+	"scripts": {
+		"post-autoload-dump": [
+			"@php -r \"file_exists('vendor/autoload.php') || exit(0);\""
+		]
+	}
+}
+
